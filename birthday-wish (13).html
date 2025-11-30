@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小e的生日派对 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            /* 复古暖色渐变 */
+            background: linear-gradient(180deg, #ffd4a3 0%, #ffb8a3 30%, #ff9fb8 60%, #e8b4d9 100%);
+            position: relative;
+        }
+
+        /* ===== 像素星星背景 ===== */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .pixel-star {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffd93d;
+            box-shadow:
+                0 0 0 2px #ffd93d,
+                2px 0 0 2px #ffd93d,
+                -2px 0 0 2px #ffd93d,
+                0 2px 0 2px #ffd93d,
+                0 -2px 0 2px #ffd93d;
+            animation: pixel-twinkle 2s infinite;
+        }
+
+        @keyframes pixel-twinkle {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* 像素云朵 */
+        .pixel-clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .pixel-cloud {
+            position: absolute;
+            animation: cloud-drift 40s linear infinite;
+        }
+
+        .cloud-block {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            width: 16px;
+            height: 16px;
+        }
+
+        @keyframes cloud-drift {
+            from { transform: translateX(-200px); }
+            to { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* 像素花朵装饰 */
+        .pixel-flowers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .pixel-flower {
+            position: absolute;
+            animation: flower-sway 3s ease-in-out infinite;
+        }
+
+        @keyframes flower-sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .flower-petal {
+            width: 12px;
+            height: 12px;
+            background: #ff6b9d;
+            position: absolute;
+        }
+
+        .flower-center {
+            width: 12px;
+            height: 12px;
+            background: #ffd93d;
+            position: absolute;
+            top: 12px;
+            left: 12px;
+        }
+
+        /* ===== 彩旗装饰 ===== */
+        .party-flags {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            z-index: 5;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .flag {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 30px solid;
+            position: relative;
+            animation: flag-wave 2s ease-in-out infinite;
+        }
+
+        .flag:nth-child(1) { border-top-color: #ff6b9d; animation-delay: 0s; }
+        .flag:nth-child(2) { border-top-color: #ffd93d; animation-delay: 0.2s; }
+        .flag:nth-child(3) { border-top-color: #6bcf7f; animation-delay: 0.4s; }
+        .flag:nth-child(4) { border-top-color: #4d9de0; animation-delay: 0.6s; }
+        .flag:nth-child(5) { border-top-color: #bb6bd9; animation-delay: 0.8s; }
+        .flag:nth-child(6) { border-top-color: #ff6b9d; animation-delay: 1s; }
+        .flag:nth-child(7) { border-top-color: #ffd93d; animation-delay: 1.2s; }
+
+        @keyframes flag-wave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* ===== 像素气球 ===== */
+        .balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: absolute;
+            animation: balloon-float linear infinite;
+        }
+
+        .balloon-body {
+            width: 32px;
+            height: 40px;
+            position: relative;
+            background: var(--balloon-color);
+            border-radius: 50% 50% 50% 50%;
+            box-shadow:
+                inset -4px -4px 0 rgba(0,0,0,0.2),
+                inset 4px 4px 0 rgba(255,255,255,0.3);
+        }
+
+        .balloon-string {
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: #666;
+            left: 50%;
+            top: 40px;
+            transform: translateX(-50%);
+        }
+
+        @keyframes balloon-float {
+            0% {
+                transform: translateY(110vh) translateX(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) translateX(30px) rotate(10deg);
+            }
+        }
+
+        /* ===== 像素礼物盒 ===== */
+        .gifts {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .gift-box {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            animation: gift-bounce 1s ease-in-out infinite;
+        }
+
+        .gift-body {
+            width: 40px;
+            height: 32px;
+            background: var(--gift-color);
+            position: absolute;
+            bottom: 0;
+            box-shadow:
+                inset -4px -4px 0 rgba(0,0,0,0.3),
+                inset 4px 4px 0 rgba(255,255,255,0.3);
+        }
+
+        .gift-ribbon-v {
+            width: 8px;
+            height: 32px;
+            background: #ffd93d;
+            position: absolute;
+            left: 16px;
+            bottom: 0;
+        }
+
+        .gift-ribbon-h {
+            width: 40px;
+            height: 6px;
+            background: #ffd93d;
+            position: absolute;
+            top: 13px;
+        }
+
+        .gift-bow {
+            width: 20px;
+            height: 12px;
+            background: #ff6b9d;
+            position: absolute;
+            left: 10px;
+            top: -8px;
+            clip-path: polygon(0 50%, 30% 0, 50% 50%, 70% 0, 100% 50%, 70% 100%, 50% 50%, 30% 100%);
+        }
+
+        @keyframes gift-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* ===== 充电页面 ===== */
+        #charging-page {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: opacity 0.5s;
+        }
+
+        #charging-page.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ===== 像素小女孩（主角） ===== */
+        .pixel-girl {
+            width: 96px;
+            height: 120px;
+            position: relative;
+            margin: 0 auto 20px;
+            /* 更长的过渡时间让变换更自然 */
+            transition: all 0.8s ease-in-out;
+            filter: drop-shadow(0 6px 0 rgba(255, 182, 217, 0.5));
+            z-index: 15;
+        }
+
+        /* 皇冠 */
+        .crown {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .crown-base {
+            width: 48px;
+            height: 12px;
+            background: #ffd93d;
+            position: absolute;
+            box-shadow: inset 0 -2px 0 #ffaa00;
+        }
+
+        .crown-point {
+            width: 12px;
+            height: 16px;
+            background: #ffd93d;
+            position: absolute;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .crown-point:nth-child(1) { left: 0; top: -14px; }
+        .crown-point:nth-child(2) { left: 12px; top: -16px; }
+        .crown-point:nth-child(3) { left: 24px; top: -14px; }
+        .crown-point:nth-child(4) { left: 36px; top: -16px; }
+
+        .crown-jewel {
+            width: 6px;
+            height: 6px;
+            background: #ff6b9d;
+            position: absolute;
+            top: 3px;
+            border-radius: 50%;
+        }
+
+        /* 头发 */
+        .hair {
+            position: absolute;
+            background: #5d4037;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .hair-top {
+            width: 48px;
+            height: 12px;
+            top: 20px;
+            left: 24px;
+        }
+
+        .hair-left {
+            width: 12px;
+            height: 36px;
+            top: 32px;
+            left: 24px;
+        }
+
+        .hair-right {
+            width: 12px;
+            height: 36px;
+            top: 32px;
+            right: 24px;
+        }
+
+        /* 脸 */
+        .face {
+            width: 36px;
+            height: 36px;
+            background: #ffd4a3;
+            position: absolute;
+            top: 32px;
+            left: 30px;
+        }
+
+        /* 眼睛 */
+        .eye {
+            width: 9px;
+            height: 9px;
+            background: #333;
+            position: absolute;
+            top: 42px;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .eye-left { left: 33px; }
+        .eye-right { left: 51px; }
+
+        /* 嘴巴 */
+        .mouth {
+            width: 12px;
+            height: 6px;
+            background: #ff6b9d;
+            position: absolute;
+            top: 56px;
+            left: 42px;
+            border-radius: 0 0 6px 6px;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* 身体 */
+        .body {
+            width: 36px;
+            height: 24px;
+            background: #ff85b3;
+            position: absolute;
+            top: 68px;
+            left: 30px;
+        }
+
+        /* 公主裙 */
+        .dress {
+            width: 60px;
+            height: 36px;
+            background: #ff6b9d;
+            position: absolute;
+            top: 92px;
+            left: 18px;
+            clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+            box-shadow: inset 0 -6px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .dress::before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 36px;
+            background: #ff85b3;
+            left: 27px;
+        }
+
+        /* 手臂 */
+        .arm {
+            width: 12px;
+            height: 24px;
+            background: #ffd4a3;
+            position: absolute;
+            top: 70px;
+        }
+
+        .arm-left { left: 18px; }
+        .arm-right { right: 18px; }
+
+        /* ===== 派对宾客（围绕主角） ===== */
+        .party-guest {
+            position: absolute;
+            width: 48px;
+            height: 60px;
+            z-index: 5;
+        }
+
+        .guest-1 { left: 15%; bottom: 180px; animation: guest-wave 2s infinite; }
+        .guest-2 { left: 28%; bottom: 150px; animation: guest-dance 1.5s infinite; animation-delay: 0.3s; }
+        .guest-3 { right: 28%; bottom: 150px; animation: guest-dance 1.5s infinite; animation-delay: 0.6s; }
+        .guest-4 { right: 15%; bottom: 180px; animation: guest-wave 2s infinite; animation-delay: 0.9s; }
+
+        @keyframes guest-wave {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        @keyframes guest-dance {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+
+        /* 宾客头部 */
+        .guest-head {
+            width: 24px;
+            height: 24px;
+            background: #ffd4a3;
+            position: absolute;
+            top: 8px;
+            left: 12px;
+        }
+
+        .guest-hair {
+            width: 24px;
+            height: 8px;
+            background: #8d6e63;
+            position: absolute;
+            top: 0;
+            left: 12px;
+        }
+
+        .guest-eye {
+            width: 4px;
+            height: 4px;
+            background: #333;
+            position: absolute;
+            top: 16px;
+        }
+
+        .guest-eye-left { left: 15px; }
+        .guest-eye-right { left: 25px; }
+
+        .guest-mouth {
+            width: 8px;
+            height: 4px;
+            background: #ff6b9d;
+            position: absolute;
+            top: 24px;
+            left: 20px;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .guest-body {
+            width: 20px;
+            height: 16px;
+            position: absolute;
+            top: 32px;
+            left: 14px;
+        }
+
+        .guest-1 .guest-body { background: #4d9de0; }
+        .guest-2 .guest-body { background: #6bcf7f; }
+        .guest-3 .guest-body { background: #bb6bd9; }
+        .guest-4 .guest-body { background: #ffd93d; }
+
+        .guest-legs {
+            width: 8px;
+            height: 12px;
+            position: absolute;
+            top: 48px;
+            background: #8d6e63;
+        }
+
+        .guest-leg-left { left: 14px; }
+        .guest-leg-right { left: 26px; }
+
+        /* 音符装饰（表示唱歌） */
+        .music-note {
+            position: absolute;
+            font-size: 20px;
+            animation: note-float 2s infinite;
+            pointer-events: none;
+        }
+
+        .note-1 { left: 10%; top: 30%; animation-delay: 0s; }
+        .note-2 { left: 85%; top: 35%; animation-delay: 0.5s; }
+        .note-3 { left: 20%; top: 25%; animation-delay: 1s; }
+        .note-4 { right: 20%; top: 28%; animation-delay: 1.5s; }
+
+        @keyframes note-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-20px) rotate(10deg); opacity: 1; }
+        }
+
+        /* ===== 小女孩状态 ===== */
+
+        /* 虚弱状态：趴着 */
+        .pixel-girl.weak {
+            transform: rotate(90deg) translateX(20px);
+            opacity: 0.7;
+            animation: weak-tired 1s infinite;
+        }
+
+        .pixel-girl.weak .eye {
+            height: 2px;
+            background: #666;
+        }
+
+        .pixel-girl.weak .mouth {
+            border-radius: 4px 4px 0 0;
+            transform: translateY(-4px);
+        }
+
+        .pixel-girl.weak .hair-top {
+            transform: translateY(4px);
+        }
+
+        @keyframes weak-tired {
+            0%, 100% { transform: rotate(90deg) translateX(20px); }
+            50% { transform: rotate(90deg) translateX(22px); }
+        }
+
+        /* 恢复中：坐起来 */
+        .pixel-girl.recovering {
+            transform: scale(1);
+            opacity: 0.9;
+        }
+
+        .pixel-girl.recovering .eye {
+            animation: blink-pixel 2s infinite;
+        }
+
+        @keyframes blink-pixel {
+            0%, 90%, 100% { height: 6px; }
+            95% { height: 2px; }
+        }
+
+        /* 活力：跳跃 */
+        .pixel-girl.energetic {
+            animation: pixel-jump 0.6s infinite;
+        }
+
+        .pixel-girl.energetic .dress {
+            animation: dress-wave 0.6s infinite;
+        }
+
+        .pixel-girl.energetic .hair-top {
+            animation: hair-bounce 0.6s infinite;
+        }
+
+        @keyframes pixel-jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes dress-wave {
+            0%, 100% { clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+            50% { clip-path: polygon(15% 0, 85% 0, 100% 95%, 0 95%); }
+        }
+
+        @keyframes hair-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* 满电：欢呼 */
+        .pixel-girl.full {
+            animation: celebrate-jump 0.5s infinite;
+            filter: drop-shadow(0 0 8px #ffd93d) drop-shadow(0 4px 0 rgba(0,0,0,0.3));
+        }
+
+        .pixel-girl.full .arm-left {
+            animation: arm-wave-left 0.5s infinite;
+        }
+
+        .pixel-girl.full .arm-right {
+            animation: arm-wave-right 0.5s infinite;
+        }
+
+        @keyframes celebrate-jump {
+            0%, 100% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(1.15) rotate(5deg); }
+        }
+
+        @keyframes arm-wave-left {
+            0%, 100% { transform: rotate(-30deg); }
+            50% { transform: rotate(-60deg); }
+        }
+
+        @keyframes arm-wave-right {
+            0%, 100% { transform: rotate(30deg); }
+            50% { transform: rotate(60deg); }
+        }
+
+        /* ===== 像素电池 ===== */
+        .battery-container {
+            text-align: center;
+        }
+
+        .pixel-battery {
+            width: 200px;
+            height: 80px;
+            border: 4px solid #4d9de0;
+            position: relative;
+            margin: 0 auto 30px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow:
+                0 0 0 2px #ff6b9d,
+                inset 0 0 0 2px rgba(168, 224, 255, 0.5),
+                0 8px 0 rgba(77, 157, 224, 0.3);
+        }
+
+        .pixel-battery::after {
+            content: '';
+            position: absolute;
+            right: -12px;
+            top: 24px;
+            width: 12px;
+            height: 32px;
+            background: #4d9de0;
+            border: 2px solid #ff6b9d;
+        }
+
+        .battery-level {
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            height: calc(100% - 8px);
+            width: 1%;
+            background: linear-gradient(90deg, #ff6b9d, #ffd93d);
+            transition: width 0.2s;
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .battery-level.low {
+            background: linear-gradient(90deg, #ff6b9d, #ff85b3);
+        }
+
+        .battery-level.medium {
+            background: linear-gradient(90deg, #ffd93d, #ffe66d);
+        }
+
+        .battery-level.high {
+            background: linear-gradient(90deg, #6bcf7f, #a8e6a3);
+        }
+
+        .battery.charging .pixel-battery {
+            animation: battery-pulse 0.5s infinite;
+        }
+
+        @keyframes battery-pulse {
+            0%, 100% { box-shadow: 0 0 0 2px #4d9de0, inset 0 0 0 2px #1a0a3e, 0 8px 0 rgba(0,0,0,0.3); }
+            50% { box-shadow: 0 0 0 2px #ffd93d, inset 0 0 0 2px #1a0a3e, 0 8px 0 rgba(0,0,0,0.3), 0 0 20px #ffd93d; }
+        }
+
+        .battery.low-battery .pixel-battery {
+            animation: battery-warning 0.5s infinite;
+        }
+
+        @keyframes battery-warning {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* 像素字体百分比 */
+        .battery-percentage {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow:
+                2px 0 0 #000,
+                -2px 0 0 #000,
+                0 2px 0 #000,
+                0 -2px 0 #000,
+                2px 2px 0 #000;
+            z-index: 2;
+            line-height: 80px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .hint-text {
+            font-size: 20px;
+            color: #4d9de0;
+            margin-bottom: 20px;
+            text-shadow:
+                2px 0 0 #ff6b9d,
+                -2px 0 0 #ff6b9d,
+                0 2px 0 #ff6b9d,
+                0 -2px 0 #ff6b9d,
+                3px 3px 0 rgba(255, 255, 255, 0.5);
+            animation: text-pulse 1s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes text-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== 像素充电按钮 ===== */
+        .charge-button {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffd93d 100%);
+            border: 4px solid #fff;
+            color: #fff;
+            font-size: 48px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow:
+                0 0 0 2px #4d9de0,
+                0 8px 0 #1a0a3e,
+                0 8px 8px rgba(0,0,0,0.5);
+            transition: transform 0.1s;
+            user-select: none;
+            position: relative;
+            font-family: 'Courier New', monospace;
+        }
+
+        .charge-button:active {
+            transform: translateY(4px);
+            box-shadow:
+                0 0 0 2px #4d9de0,
+                0 4px 0 #1a0a3e,
+                0 4px 4px rgba(0,0,0,0.5);
+        }
+
+        .charge-button.glowing {
+            animation: button-glow 0.5s infinite;
+        }
+
+        @keyframes button-glow {
+            0%, 100% { box-shadow: 0 0 0 2px #4d9de0, 0 8px 0 #1a0a3e, 0 8px 8px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 0 0 2px #ffd93d, 0 8px 0 #1a0a3e, 0 8px 8px rgba(0,0,0,0.5), 0 0 30px #ffd93d; }
+        }
+
+        .encourage-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ffd93d;
+            min-height: 30px;
+            text-shadow:
+                2px 0 0 #000,
+                -2px 0 0 #000,
+                0 2px 0 #000,
+                0 -2px 0 #000;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ===== 像素粒子 ===== */
+        .pixel-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            pointer-events: none;
+            animation: particle-float 1s forwards;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-80px) translateX(var(--tx)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 里程碑庆祝 ===== */
+        .milestone-pixel {
+            position: absolute;
+            font-size: 40px;
+            pointer-events: none;
+            animation: milestone-pop 1s forwards;
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        @keyframes milestone-pop {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0.5) translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== 祝福页面 ===== */
+        #wish-page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s;
+            padding: 20px;
+        }
+
+        #wish-page.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 像素生日蛋糕 */
+        .pixel-cake {
+            width: 120px;
+            height: 140px;
+            position: relative;
+            margin-bottom: 30px;
+            animation: cake-float 2s ease-in-out infinite;
+        }
+
+        /* 蛋糕底层 */
+        .cake-layer1 {
+            width: 120px;
+            height: 40px;
+            background: #8b4513;
+            position: absolute;
+            bottom: 0;
+            box-shadow:
+                inset 0 4px 0 #a0522d,
+                inset 0 -4px 0 #654321;
+        }
+
+        /* 蛋糕中层 */
+        .cake-layer2 {
+            width: 100px;
+            height: 40px;
+            background: #d2691e;
+            position: absolute;
+            bottom: 40px;
+            left: 10px;
+            box-shadow:
+                inset 0 4px 0 #e89a6e,
+                inset 0 -4px 0 #8b4513;
+        }
+
+        /* 蛋糕顶层 */
+        .cake-layer3 {
+            width: 80px;
+            height: 40px;
+            background: #ff6b9d;
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            box-shadow:
+                inset 0 4px 0 #ff85b3,
+                inset 0 -4px 0 #d2588a;
+        }
+
+        /* 蜡烛 */
+        .candle {
+            width: 8px;
+            height: 20px;
+            background: #fff;
+            position: absolute;
+            bottom: 120px;
+            left: 56px;
+            box-shadow: 0 0 0 2px #ffd93d;
+        }
+
+        .flame {
+            width: 12px;
+            height: 16px;
+            background: #ffd93d;
+            position: absolute;
+            bottom: 20px;
+            left: -2px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation: flame-flicker 0.5s infinite;
+        }
+
+        @keyframes flame-flicker {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes cake-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 小女孩跳舞 */
+        .dancing-girl {
+            width: 64px;
+            height: 80px;
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            margin-left: -100px;
+            animation: dance 1s infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .wish-content {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border: 4px solid #4d9de0;
+            max-width: 600px;
+            text-align: center;
+            box-shadow:
+                0 0 0 2px #ff6b9d,
+                0 8px 0 rgba(77, 157, 224, 0.3);
+            position: relative;
+        }
+
+        .wish-title {
+            font-size: 32px;
+            color: #ff6b9d;
+            margin-bottom: 25px;
+            text-shadow:
+                3px 0 0 #ffd93d,
+                -3px 0 0 #ffd93d,
+                0 3px 0 #ffd93d,
+                0 -3px 0 #ffd93d,
+                4px 4px 0 rgba(77, 157, 224, 0.5);
+            font-family: 'Courier New', monospace;
+            animation: title-blink 1s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes title-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+
+        .wish-text {
+            font-size: 16px;
+            color: #4d9de0;
+            line-height: 2;
+            text-shadow:
+                2px 0 0 rgba(255, 107, 157, 0.3),
+                -2px 0 0 rgba(255, 107, 157, 0.3),
+                0 2px 0 rgba(255, 107, 157, 0.3),
+                0 -2px 0 rgba(255, 107, 157, 0.3);
+            white-space: pre-line;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+            text-align: left;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .date-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b9d;
+            border: 4px solid #fff;
+            padding: 12px 20px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow:
+                0 0 0 2px #4d9de0,
+                0 6px 0 rgba(0,0,0,0.5);
+            z-index: 30;
+            font-family: 'Courier New', monospace;
+            text-shadow:
+                2px 0 0 #000,
+                -2px 0 0 #000,
+                0 2px 0 #000,
+                0 -2px 0 #000;
+            animation: badge-bounce 1s infinite;
+        }
+
+        @keyframes badge-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .signature {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 16px;
+            color: #ff6b9d;
+            font-family: 'Courier New', monospace;
+            font-style: italic;
+            text-shadow:
+                1px 0 0 #ffd93d,
+                -1px 0 0 #ffd93d,
+                0 1px 0 #ffd93d,
+                0 -1px 0 #ffd93d;
+            z-index: 25;
+        }
+
+        /* ===== 像素烟花 ===== */
+        .pixel-firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            pointer-events: none;
+        }
+
+        @keyframes firework-explode {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .pixel-girl { transform: scale(0.8); }
+            .hint-text { font-size: 16px; }
+            .charge-button { width: 100px; height: 100px; font-size: 40px; }
+            .wish-content { padding: 25px; }
+            .wish-title { font-size: 24px; }
+            .wish-text { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星星背景 -->
+    <div class="stars" id="stars"></div>
+
+    <!-- 像素云朵 -->
+    <div class="pixel-clouds" id="pixel-clouds"></div>
+
+    <!-- 像素花朵装饰 -->
+    <div class="pixel-flowers" id="pixel-flowers"></div>
+
+    <!-- 派对彩旗 -->
+    <div class="party-flags">
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+    </div>
+
+    <!-- 气球 -->
+    <div class="balloons" id="balloons"></div>
+
+    <!-- 礼物盒 -->
+    <div class="gifts">
+        <div class="gift-box" style="animation-delay: 0s;">
+            <div class="gift-body" style="--gift-color: #ff6b9d;"></div>
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+            <div class="gift-bow"></div>
+        </div>
+        <div class="gift-box" style="animation-delay: 0.3s;">
+            <div class="gift-body" style="--gift-color: #4d9de0;"></div>
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+            <div class="gift-bow"></div>
+        </div>
+        <div class="gift-box" style="animation-delay: 0.6s;">
+            <div class="gift-body" style="--gift-color: #6bcf7f;"></div>
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+            <div class="gift-bow"></div>
+        </div>
+    </div>
+
+    <!-- 日期徽章 -->
+    <div class="date-badge">12.04 ♐</div>
+
+    <!-- 充电页面 -->
+    <div id="charging-page">
+        <!-- 音符装饰 -->
+        <div class="music-note note-1">♪</div>
+        <div class="music-note note-2">♫</div>
+        <div class="music-note note-3">♪</div>
+        <div class="music-note note-4">♫</div>
+
+        <!-- 派对宾客 -->
+        <div class="party-guest guest-1">
+            <div class="guest-hair"></div>
+            <div class="guest-head"></div>
+            <div class="guest-eye guest-eye-left"></div>
+            <div class="guest-eye guest-eye-right"></div>
+            <div class="guest-mouth"></div>
+            <div class="guest-body"></div>
+            <div class="guest-legs guest-leg-left"></div>
+            <div class="guest-legs guest-leg-right"></div>
+        </div>
+
+        <div class="party-guest guest-2">
+            <div class="guest-hair"></div>
+            <div class="guest-head"></div>
+            <div class="guest-eye guest-eye-left"></div>
+            <div class="guest-eye guest-eye-right"></div>
+            <div class="guest-mouth"></div>
+            <div class="guest-body"></div>
+            <div class="guest-legs guest-leg-left"></div>
+            <div class="guest-legs guest-leg-right"></div>
+        </div>
+
+        <div class="party-guest guest-3">
+            <div class="guest-hair"></div>
+            <div class="guest-head"></div>
+            <div class="guest-eye guest-eye-left"></div>
+            <div class="guest-eye guest-eye-right"></div>
+            <div class="guest-mouth"></div>
+            <div class="guest-body"></div>
+            <div class="guest-legs guest-leg-left"></div>
+            <div class="guest-legs guest-leg-right"></div>
+        </div>
+
+        <div class="party-guest guest-4">
+            <div class="guest-hair"></div>
+            <div class="guest-head"></div>
+            <div class="guest-eye guest-eye-left"></div>
+            <div class="guest-eye guest-eye-right"></div>
+            <div class="guest-mouth"></div>
+            <div class="guest-body"></div>
+            <div class="guest-legs guest-leg-left"></div>
+            <div class="guest-legs guest-leg-right"></div>
+        </div>
+
+        <div class="battery-container">
+            <!-- 像素小女孩（主角，站在电池上） -->
+            <div class="pixel-girl weak" id="character">
+                <!-- 皇冠 -->
+                <div class="crown">
+                    <div class="crown-point"></div>
+                    <div class="crown-point"></div>
+                    <div class="crown-point"></div>
+                    <div class="crown-point"></div>
+                    <div class="crown-base">
+                        <div class="crown-jewel" style="left: 9px;"></div>
+                        <div class="crown-jewel" style="left: 21px;"></div>
+                        <div class="crown-jewel" style="left: 33px;"></div>
+                    </div>
+                </div>
+
+                <div class="hair hair-top"></div>
+                <div class="hair hair-left"></div>
+                <div class="hair hair-right"></div>
+                <div class="face"></div>
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+                <div class="mouth"></div>
+                <div class="body"></div>
+                <div class="arm arm-left"></div>
+                <div class="arm arm-right"></div>
+                <div class="dress"></div>
+            </div>
+
+            <p class="hint-text">⚡ 小e快没电了！快来充电 ⚡</p>
+
+            <div class="battery" id="battery">
+                <div class="pixel-battery">
+                    <div class="battery-level" id="battery-level"></div>
+                    <span class="battery-percentage" id="percentage">1%</span>
+                </div>
+            </div>
+
+            <button class="charge-button" id="charge-btn">⚡</button>
+            <p class="encourage-text" id="encourage-text"></p>
+        </div>
+    </div>
+
+    <!-- 祝福页面 -->
+    <div id="wish-page">
+        <!-- 像素蛋糕 -->
+        <div class="pixel-cake">
+            <div class="cake-layer1"></div>
+            <div class="cake-layer2"></div>
+            <div class="cake-layer3"></div>
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+        </div>
+
+        <!-- 跳舞的小女孩 -->
+        <div class="dancing-girl" id="dancing-girl"></div>
+
+        <div class="wish-content">
+            <h1 class="wish-title">♪ 小e生日快乐 ♪</h1>
+            <p class="wish-text" id="wish-text">
+<!-- 📝 在这里写你的祝福文字 -->
+亲爱的小e：
+
+从1%到100%，就像我们的友谊一点点充满能量。
+
+希望你以后都是快快乐乐的，要记得先让自己开心🥰
+
+礼物呢，最近准备期中考试，可能不够好，不过我也只是锦上添花嘛，你开心就好🥳🥳
+这个散粉我之前用的挺不错，我之前在想要给你准备什么呢🤔突然想到了它，我就下单了，今天在这写下这些字的时候我突然想到你作为资深的化妆能手好像不需要我来推荐🤣，没关系如果它不合适，那就当做我送给小e的纪念品呗😊然后耳套呢是前段时间这边很冷的时候我觉得你也会需要，我觉得这个戴的时候斜一点就刚刚好
+
+当然喽我觉得这个网页才是我最想送给你的礼物，这是我设计，ai写出来的（等我以后会写了再给你写个小e专属的，嘿嘿😉😉
+
+生日快乐！
+
+
+            </p>
+            <div class="signature">— ivvli</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== 配置 =====
+        let batteryLevel = 1;
+        let isCharging = false;
+
+        // ===== DOM 元素 =====
+        const chargingPage = document.getElementById('charging-page');
+        const wishPage = document.getElementById('wish-page');
+        const batteryLevelEl = document.getElementById('battery-level');
+        const percentageEl = document.getElementById('percentage');
+        const chargeBtn = document.getElementById('charge-btn');
+        const encourageText = document.getElementById('encourage-text');
+        const character = document.getElementById('character');
+        const battery = document.getElementById('battery');
+
+        // ===== 创建像素星星 =====
+        function createPixelStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'pixel-star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // ===== 创建气球 =====
+        function createBalloons() {
+            const container = document.getElementById('balloons');
+            const colors = ['#ff6b9d', '#ffd93d', '#6bcf7f', '#4d9de0', '#bb6bd9'];
+
+            for (let i = 0; i < 8; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.innerHTML = `
+                    <div class="balloon-body" style="--balloon-color: ${colors[i % colors.length]}"></div>
+                    <div class="balloon-string"></div>
+                `;
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(balloon);
+            }
+        }
+
+        // ===== 创建像素云朵 =====
+        function createPixelClouds() {
+            const container = document.getElementById('pixel-clouds');
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'pixel-cloud';
+                cloud.style.top = Math.random() * 40 + 10 + '%';
+                cloud.style.animationDuration = (Math.random() * 20 + 30) + 's';
+                cloud.style.animationDelay = Math.random() * 10 + 's';
+
+                // 创建云朵的像素块
+                const blocks = [
+                    {x: 0, y: 8}, {x: 16, y: 8}, {x: 32, y: 8},
+                    {x: 8, y: 0}, {x: 24, y: 0},
+                    {x: 16, y: 16}
+                ];
+
+                blocks.forEach(block => {
+                    const b = document.createElement('div');
+                    b.className = 'cloud-block';
+                    b.style.left = block.x + 'px';
+                    b.style.top = block.y + 'px';
+                    cloud.appendChild(b);
+                });
+
+                container.appendChild(cloud);
+            }
+        }
+
+        // ===== 创建像素花朵 =====
+        function createPixelFlowers() {
+            const container = document.getElementById('pixel-flowers');
+            const positions = [
+                {bottom: '15%', left: '5%'},
+                {bottom: '20%', right: '8%'},
+                {bottom: '10%', left: '15%'},
+                {bottom: '18%', right: '18%'}
+            ];
+
+            positions.forEach((pos, index) => {
+                const flower = document.createElement('div');
+                flower.className = 'pixel-flower';
+                Object.assign(flower.style, pos);
+                flower.style.animationDelay = (index * 0.5) + 's';
+
+                // 创建花瓣（上下左右）
+                const petals = [
+                    {top: 0, left: 12},   // 上
+                    {top: 24, left: 12},  // 下
+                    {top: 12, left: 0},   // 左
+                    {top: 12, left: 24}   // 右
+                ];
+
+                petals.forEach(petal => {
+                    const p = document.createElement('div');
+                    p.className = 'flower-petal';
+                    p.style.top = petal.top + 'px';
+                    p.style.left = petal.left + 'px';
+                    flower.appendChild(p);
+                });
+
+                // 创建花心
+                const center = document.createElement('div');
+                center.className = 'flower-center';
+                flower.appendChild(center);
+
+                container.appendChild(flower);
+            });
+        }
+
+        // ===== 震动 =====
+        function vibrate(duration = 50) {
+            if (navigator.vibrate) {
+                navigator.vibrate(duration);
+            }
+        }
+
+        // ===== 8-bit音效 =====
+        function playPixelSound(freq, duration) {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.type = 'square';
+            oscillator.frequency.value = freq;
+
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function playClickSound() {
+            playPixelSound(800, 0.1);
+        }
+
+        function playCompleteSound() {
+            // 胜利音效序列
+            setTimeout(() => playPixelSound(523, 0.15), 0);
+            setTimeout(() => playPixelSound(659, 0.15), 150);
+            setTimeout(() => playPixelSound(784, 0.15), 300);
+            setTimeout(() => playPixelSound(1047, 0.3), 450);
+        }
+
+        function playMilestoneSound() {
+            playPixelSound(1000, 0.2);
+        }
+
+        // ===== 更新角色状态 =====
+        function updateCharacter() {
+            character.classList.remove('weak', 'recovering', 'energetic', 'full');
+
+            if (batteryLevel < 30) {
+                character.classList.add('weak');
+                battery.classList.add('low-battery');
+            } else if (batteryLevel < 70) {
+                character.classList.add('recovering');
+                battery.classList.remove('low-battery');
+            } else if (batteryLevel < 100) {
+                character.classList.add('energetic');
+            } else {
+                character.classList.add('full');
+            }
+        }
+
+        // ===== 更新电池 =====
+        function updateBattery() {
+            batteryLevelEl.style.width = (batteryLevel - 1) + '%';
+            percentageEl.textContent = batteryLevel + '%';
+
+            if (batteryLevel < 30) {
+                batteryLevelEl.className = 'battery-level low';
+            } else if (batteryLevel < 70) {
+                batteryLevelEl.className = 'battery-level medium';
+            } else {
+                batteryLevelEl.className = 'battery-level high';
+            }
+
+            updateCharacter();
+
+            // 鼓励文字
+            if (batteryLevel === 20) {
+                encourageText.textContent = '>> GOOD! 继续! <<';
+            } else if (batteryLevel === 50) {
+                encourageText.textContent = '>> NICE! 一半了! <<';
+            } else if (batteryLevel === 80) {
+                encourageText.textContent = '>> GREAT! 快满了! <<';
+            }
+
+            // 里程碑
+            if (batteryLevel === 25 || batteryLevel === 50 || batteryLevel === 75) {
+                createMilestoneCelebration();
+                playMilestoneSound();
+                vibrate(100);
+            }
+
+            if (batteryLevel >= 100) {
+                batteryLevel = 100;
+                setTimeout(() => {
+                    completeCharging();
+                }, 500);
+            }
+        }
+
+        // ===== 里程碑庆祝 =====
+        function createMilestoneCelebration() {
+            const emojis = ['⭐', '💫', '✨', '🎉', '🎊'];
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const milestone = document.createElement('div');
+                    milestone.className = 'milestone-pixel';
+                    milestone.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    milestone.style.left = (Math.random() * window.innerWidth) + 'px';
+                    milestone.style.top = (Math.random() * window.innerHeight * 0.5 + window.innerHeight * 0.25) + 'px';
+                    document.body.appendChild(milestone);
+
+                    setTimeout(() => milestone.remove(), 1000);
+                }, i * 100);
+            }
+        }
+
+        // ===== 像素粒子 =====
+        function createPixelParticle(x, y) {
+            const colors = ['#ff6b9d', '#ffd93d', '#6bcf7f', '#4d9de0', '#fff'];
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'pixel-particle';
+                    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.left = (x + (Math.random() - 0.5) * 40) + 'px';
+                    particle.style.top = (y + (Math.random() - 0.5) * 40) + 'px';
+                    particle.style.setProperty('--tx', (Math.random() - 0.5) * 60 + 'px');
+                    document.body.appendChild(particle);
+
+                    setTimeout(() => particle.remove(), 1000);
+                }, i * 50);
+            }
+        }
+
+        // ===== 充电 =====
+        function charge() {
+            if (batteryLevel >= 100) return;
+
+            playClickSound();
+            vibrate(30);
+
+            batteryLevel += 2;
+            if (batteryLevel > 100) batteryLevel = 100;
+            updateBattery();
+
+            chargeBtn.classList.add('glowing');
+            battery.classList.add('charging');
+
+            const rect = chargeBtn.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createPixelParticle(x, y);
+        }
+
+        // ===== 充电完成 =====
+        function completeCharging() {
+            playCompleteSound();
+            vibrate([100, 50, 100, 50, 200]);
+            encourageText.textContent = '>> PERFECT! 满电! <<';
+
+            battery.classList.remove('charging');
+            createPixelFireworks();
+
+            setTimeout(() => {
+                chargingPage.classList.add('hidden');
+                wishPage.classList.add('show');
+
+                // 复制小女孩到祝福页面
+                const dancingGirl = document.getElementById('dancing-girl');
+                const girlClone = character.cloneNode(true);
+                girlClone.classList.remove('weak', 'recovering', 'energetic', 'full');
+                girlClone.classList.add('energetic');
+                dancingGirl.innerHTML = girlClone.outerHTML;
+
+                typeWriterEffect();
+            }, 1500);
+        }
+
+        // ===== 打字机效果 =====
+        function typeWriterEffect() {
+            const wishText = document.getElementById('wish-text');
+            const originalText = wishText.textContent;
+            wishText.textContent = '';
+
+            let i = 0;
+            const speed = 50;
+
+            function type() {
+                if (i < originalText.length) {
+                    wishText.textContent += originalText.charAt(i);
+                    if (Math.random() > 0.7) {
+                        playPixelSound(600 + Math.random() * 200, 0.05);
+                    }
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+
+            setTimeout(type, 500);
+        }
+
+        // ===== 像素烟花 =====
+        function createPixelFireworks() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.5;
+                    explodePixelFirework(x, y);
+                }, i * 300);
+            }
+        }
+
+        function explodePixelFirework(x, y) {
+            const colors = ['#ff6b9d', '#ffd93d', '#6bcf7f', '#4d9de0', '#bb6bd9', '#fff'];
+            for (let i = 0; i < 32; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'pixel-firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                const angle = (Math.PI * 2 * i) / 32;
+                const velocity = 60 + Math.random() * 80;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                firework.style.setProperty('--tx', tx + 'px');
+                firework.style.setProperty('--ty', ty + 'px');
+                firework.style.animation = 'firework-explode 1s ease-out forwards';
+
+                document.body.appendChild(firework);
+                setTimeout(() => firework.remove(), 1000);
+            }
+
+            playPixelSound(800 + Math.random() * 400, 0.3);
+        }
+
+        // ===== 事件监听 =====
+        chargeBtn.addEventListener('click', charge);
+
+        let holdInterval;
+        chargeBtn.addEventListener('mousedown', () => {
+            isCharging = true;
+            holdInterval = setInterval(() => {
+                if (isCharging) charge();
+            }, 100);
+        });
+
+        chargeBtn.addEventListener('mouseup', () => {
+            isCharging = false;
+            clearInterval(holdInterval);
+        });
+
+        chargeBtn.addEventListener('mouseleave', () => {
+            isCharging = false;
+            clearInterval(holdInterval);
+        });
+
+        chargeBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            isCharging = true;
+            charge();
+            holdInterval = setInterval(() => {
+                if (isCharging) charge();
+            }, 100);
+        });
+
+        chargeBtn.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            isCharging = false;
+            clearInterval(holdInterval);
+        });
+
+        // ===== 初始化 =====
+        createPixelStars();
+        createPixelClouds();
+        createPixelFlowers();
+        createBalloons();
+        updateBattery();
+    </script>
+</body>
+</html>
